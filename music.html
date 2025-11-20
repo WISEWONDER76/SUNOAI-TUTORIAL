@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suno Song-Making Recipe Book (WISEROBOTICS)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Configuration for Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#4F46E5', // Indigo/Blue for main buttons
+                        'secondary-yellow': '#FBBF24', // Amber for highlights
+                        'background-light': '#F9FAFB', // Light gray background
+                        'card-white': '#FFFFFF', // Pure white cards
+                        'rule-red': '#DC2626', // Red for DONTs
+                        'rule-green': '#10B981', // Green for DOs
+                        'robot-gray': '#374151', // Dark gray for logo
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bangers', 'cursive'], 
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Import a playful font for titles and a standard font for text */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Bangers&display=swap');
+        
+        .title-font {
+            font-family: 'Bangers', cursive;
+        }
+
+        /* Custom scrollbar style for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9CA3AF;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6B7280;
+        }
+
+        /* Style for the step blocks */
+        .step-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-sans p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8">
+        
+        <!-- Table of Contents (ToC) - Sticky on Large Screens -->
+        <nav id="toc-nav" class="lg:w-1/4">
+            <!-- Toggle Button for Mobile -->
+            <button id="toc-toggle" class="lg:hidden w-full py-3 px-4 mb-4 bg-primary-blue text-white font-bold rounded-lg shadow-md flex items-center justify-center transition duration-200 hover:bg-indigo-600">
+                <span id="toggle-icon" class="mr-2">▶️</span> Toggle Contents
+            </button>
+            
+            <!-- ToC Links Container (Initially hidden on mobile, sticky on large screen) -->
+            <div id="toc-links" class="hidden lg:block lg:sticky lg:top-4 bg-card-white p-6 rounded-xl shadow-2xl border-t-8 border-secondary-yellow">
+                <h3 class="title-font text-xl text-primary-blue mb-4 pb-2 border-b-2 border-gray-200">
+                    Table of Contents
+                </h3>
+                <ul class="space-y-3">
+                    <li><a href="#part1-what-is-suno" class="toc-link text-gray-700 hover:text-primary-blue font-semibold transition duration-150 block p-1 rounded-md">1. What is Suno AI?</a></li>
+                    <li><a href="#part2-song-recipe" class="toc-link text-gray-700 hover:text-primary-blue font-semibold transition duration-150 block p-1 rounded-md">2. The Simple Song Recipe</a></li>
+                    <li><a href="#part3-rules-and-dos" class="toc-link text-gray-700 hover:text-primary-blue font-semibold transition duration-150 block p-1 rounded-md">3. Rules & Important Things</a></li>
+                    <li><a href="#part4-christmas-example" class="toc-link text-gray-700 hover:text-primary-blue font-semibold transition duration-150 block p-1 rounded-md">4. Christmas Song Example</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="lg:w-3/4">
+
+            <!-- Header Section with WISEROBOTICS Logo -->
+            <header class="text-center mb-10 p-6 bg-primary-blue rounded-xl shadow-2xl">
+                <div class="flex items-center justify-center mb-3">
+                    <!-- PLACEHOLDER FOR YOUR JPG IMAGE: -->
+                    <!-- Once you convert your JPG image to a Base64 string, replace the placeholder text below.
+                         The format should be: data:image/jpeg;base64,YOUR_VERY_LONG_BASE64_STRING_HERE -->
+                    <img id="logo-image" src="https://placehold.co/60x60/FBBF24/4F46E5?text=LOGO" alt="WISEROBOTICS Logo Placeholder" class="w-12 h-12 mr-3 rounded-full shadow-md">
+                    
+                    <h1 class="title-font text-5xl md:text-6xl text-white tracking-wider">
+                        WISEROBOTICS
+                    </h1>
+                </div>
+                <p class="text-xl text-secondary-yellow font-semibold">
+                    Turn your ideas into awesome songs with the music robot!
+                </p>
+            </header>
+
+            <!-- 1. What is Suno Section -->
+            <section id="part1-what-is-suno" class="mb-12 pt-4">
+                <h2 class="title-font text-3xl md:text-4xl text-primary-blue border-b-4 border-secondary-yellow pb-2 mb-6">
+                    Part 1: What is Suno AI?
+                </h2>
+                <div class="bg-card-white p-6 rounded-xl shadow-lg border-l-4 border-primary-blue">
+                    <p class="text-gray-700 text-lg">
+                        Imagine Suno AI is a **magical music robot** that helps you turn your words into a song!
+                    </p>
+                    <ul class="mt-4 space-y-3 list-disc list-inside text-gray-600 text-base ml-4">
+                        <li>**You tell it:** What kind of song you want (like a happy pop song or a silly bedtime song).</li>
+                        <li>**You give it:** The words you want to sing (we call these **lyrics**).</li>
+                        <li>**The Robot Does:** It chooses the music, the beat, and the singer's voice, and makes a *whole song* for you!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2. The Simple Recipe Section -->
+            <section id="part2-song-recipe" class="mb-12 pt-4">
+                <h2 class="title-font text-3xl md:text-4xl text-primary-blue border-b-4 border-secondary-yellow pb-2 mb-6">
+                    Part 2: The Simple Song Recipe (5 Easy Steps!)
+                </h2>
+                <div class="space-y-6">
+                    
+                    <!-- Step 1 -->
+                    <div class="step-card bg-card-white p-6 rounded-xl shadow-lg border-t-4 border-secondary-yellow">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2 flex items-center">
+                            <span class="title-font bg-secondary-yellow text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">1</span> 
+                            💡 Think of an Idea
+                        </h3>
+                        <p class="text-gray-600">What is your song about? (Your pet, a rainy day, your favorite toy?)</p>
+                        <p class="mt-2 p-2 bg-yellow-50 border border-secondary-yellow rounded-lg text-sm font-mono">
+                            **Example Idea:** My Cat, Mittens.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card bg-card-white p-6 rounded-xl shadow-lg border-t-4 border-secondary-yellow">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2 flex items-center">
+                            <span class="title-font bg-secondary-yellow text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">2</span> 
+                            ✍️ Write Simple Lyrics
+                        </h3>
+                        <p class="text-gray-600">Write just a few lines about your idea. This is the poem part!</p>
+                        <p class="mt-2 p-2 bg-yellow-50 border border-secondary-yellow rounded-lg text-sm font-mono whitespace-pre-wrap">
+                            **Example Lyrics:**
+                            My cat, Mittens, is so fluffy and white.
+                            She chases the laser dot all day and night.
+                            Meow, meow, what a good kitty girl!
+                            I love Mittens more than the whole wide world!
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card bg-card-white p-6 rounded-xl shadow-lg border-t-4 border-secondary-yellow">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2 flex items-center">
+                            <span class="title-font bg-secondary-yellow text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">3</span> 
+                            🎵 Choose a Style (The Music)
+                        </h3>
+                        <p class="text-gray-600">What kind of music should your song have? Pick a feeling or a type!</p>
+                        <ul class="mt-3 text-sm space-y-1 ml-4 text-gray-600">
+                            <li>**Pop:** Happy, bouncy music.</li>
+                            <li>**Rock:** Loud, exciting music.</li>
+                            <li>**Lullaby:** Slow, soft music.</li>
+                            <li>**Country:** Music that sounds like it's from a farm.</li>
+                        </ul>
+                        <p class="mt-2 p-2 bg-yellow-50 border border-secondary-yellow rounded-lg text-sm font-mono">
+                            **Example Style:** Happy Pop
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-card bg-card-white p-6 rounded-xl shadow-lg border-t-4 border-secondary-yellow">
+                        <h3 class="font-bold text-2xl text-gray-800 mb-2 flex items-center">
+                            <span class="title-font bg-secondary-yellow text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">4</span> 
+                            🤖 Tell Suno What to Do (The Prompt)
+                        </h3>
+                        <p class="text-gray-600 mb-2">You put your Style and Lyrics together for the robot in one box.</p>
+                        <div class="p-3 bg-gray-800 text-white rounded-lg shadow-inner text-sm font-mono whitespace-pre-wrap">
+                            **Style:** Happy Pop
+                            **Lyrics:** My cat, Mittens, is so fluffy and white. She chases the laser dot all day and night. Meow, meow, what a good kitty girl! I love Mittens more than the whole wide world!
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-card bg-primary-blue p-6 rounded-xl shadow-lg border-t-4 border-secondary-yellow text-white">
+                        <h3 class="font-bold text-2xl mb-2 flex items-center">
+                            <span class="title-font bg-secondary-yellow text-primary-blue w-8 h-8 flex items-center justify-center rounded-full mr-3">5</span> 
+                            ▶️ Press "Create" and Listen!
+                        </h3>
+                        <p class="text-gray-200">The robot works its magic! Listen to your song and be proud of your creation!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Rules Section -->
+            <section id="part3-rules-and-dos" class="mb-12 pt-4">
+                <h2 class="title-font text-3xl md:text-4xl text-primary-blue border-b-4 border-secondary-yellow pb-2 mb-6">
+                    Part 3: The Rules and Important Things!
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- DOs -->
+                    <div class="bg-card-white p-6 rounded-xl shadow-lg border-l-8 border-rule-green">
+                        <h3 class="title-font text-2xl text-rule-green mb-4 flex items-center">
+                            <span class="text-3xl mr-2">✅</span> The DOs (Things you **SHOULD** do)
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li>**Be Creative!** Write about your own ideas and feelings.</li>
+                            <li>**Keep it Kind!** Make songs that are happy, safe, and friendly.</li>
+                            <li>**Ask a Grown-up!** Always ask a parent or adult to help you.</li>
+                            <li>**Have Fun!** This is the most important rule!</li>
+                        </ul>
+                    </div>
+
+                    <!-- DON'Ts -->
+                    <div class="bg-card-white p-6 rounded-xl shadow-lg border-l-8 border-rule-red">
+                        <h3 class="title-font text-2xl text-rule-red mb-4 flex items-center">
+                            <span class="text-3xl mr-2">❌</span> The DON'Ts (Things you **SHOULD NOT** do)
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li>**Don't Copy Famous Songs:** You must **NOT** use the words (lyrics) from a famous song.</li>
+                            <li>**Don't Use Bad Words:** Never use mean or grown-up words in your lyrics.</li>
+                            <li>**Don't Say You're the Singer:** You are the **Creator**, but the robot is singing!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Plagiarism Rule -->
+                <div class="mt-6 p-4 bg-red-50 border border-rule-red rounded-xl shadow-md">
+                    <h4 class="font-bold text-lg text-rule-red mb-1">🚨 Plagiarism (The "Big Copycat" Rule)</h4>
+                    <p class="text-sm text-gray-700">
+                        **Plagiarism** means copying someone else's idea or words and pretending they are yours. You must **only** use **your own words** for the lyrics. This is because of the special rule called **Copyright**.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 4. Christmas Example Section -->
+            <section id="part4-christmas-example" class="mb-12 pt-4">
+                <h2 class="title-font text-3xl md:text-4xl text-primary-blue border-b-4 border-secondary-yellow pb-2 mb-6">
+                    Part 4: 🎄 Christmas Song Example 🎄
+                </h2>
+                <div class="bg-card-white p-6 rounded-xl shadow-2xl border-t-8 border-rule-green">
+                    <h3 class="font-bold text-2xl text-gray-800 mb-3">Song Idea: Decorating the Christmas Tree!</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Lyrics Block -->
+                        <div>
+                            <p class="font-semibold text-lg text-primary-blue">Lyrics (The Words):</p>
+                            <div class="p-3 bg-gray-100 rounded-lg border border-gray-300 text-gray-700 font-mono text-sm whitespace-pre-wrap">
+                                We found a tall tree that shines so bright,
+                                We wrap it in tinsel and colorful light.
+                                Put on the red balls and the silver star,
+                                Christmas is happy, no matter where you are!
+                            </div>
+                        </div>
+                        
+                        <!-- Style Block -->
+                        <div>
+                            <p class="font-semibold text-lg text-primary-blue">Style (The Music Type):</p>
+                            <div class="p-3 bg-gray-100 rounded-lg border border-gray-300 text-gray-700 font-mono text-sm">
+                                Jingling Holiday Carol
+                            </div>
+                        </div>
+                        
+                        <!-- Final Prompt Block -->
+                        <div class="pt-2">
+                            <p class="font-semibold text-lg text-primary-blue">What you give to Suno AI (The Prompt):</p>
+                            <div class="p-4 bg-gray-800 text-secondary-yellow rounded-lg shadow-lg text-sm font-mono whitespace-pre-wrap">
+                                **Style:** Jingling Holiday Carol
+                                **Lyrics:** We found a tall tree that shines so bright, We wrap it in tinsel and colorful light. Put on the red balls and the silver star, Christmas is happy, no matter where you are!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center mt-10 p-4 border-t-2 border-gray-300">
+                <p class="text-sm text-gray-500">
+                    You are a fantastic Creator! Keep making music! 🚀
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // --- JavaScript for Smooth Scrolling and Toggle Contents ---
+
+        // 1. Smooth Scrolling Function
+        document.querySelectorAll('.toc-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Scroll smoothly to the section, accounting for fixed/sticky headers if necessary
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                // If on mobile, hide the ToC after clicking a link
+                const tocLinks = document.getElementById('toc-links');
+                const tocToggle = document.getElementById('toc-toggle');
+                if (window.innerWidth < 1024) {
+                    tocLinks.classList.add('hidden');
+                    tocToggle.querySelector('#toggle-icon').textContent = '▶️';
+                }
+            });
+        });
+
+        // 2. Toggle Contents for Mobile/Small Screens
+        const tocToggle = document.getElementById('toc-toggle');
+        const tocLinks = document.getElementById('toc-links');
+
+        tocToggle.addEventListener('click', () => {
+            const isHidden = tocLinks.classList.toggle('hidden');
+            const icon = tocToggle.querySelector('#toggle-icon');
+            
+            if (isHidden) {
+                icon.textContent = '▶️'; // Arrow pointing right (collapsed)
+            } else {
+                icon.textContent = '🔽'; // Arrow pointing down (expanded)
+            }
+        });
+
+        // 3. Ensure ToC is always visible on desktop refresh
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                tocLinks.classList.remove('hidden');
+            }
+        });
+
+        // 4. Update the Logo source if you provide the Base64 data
+        /*
+        function updateLogo(base64Data) {
+            const logoElement = document.getElementById('logo-image');
+            // Assuming the mime type is JPEG for your JPG file
+            logoElement.src = `data:image/jpeg;base64,${base64Data}`;
+        }
+        // Example of how you would call it: 
+        // updateLogo("YOUR_VERY_LONG_BASE64_STRING_HERE");
+        */
+        
+        // Scroll top slightly after page load to ensure top anchor works correctly
+        window.addEventListener('load', () => {
+            window.scrollTo(0, 0);
+        });
+
+    </script>
+</body>
+</html>
